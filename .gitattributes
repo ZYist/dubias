@@ -1,2 +1,4 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+/data/unified_reference.jsonl text eol=lf
+/data/unified_bank.json text eol=lf

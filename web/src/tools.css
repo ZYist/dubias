@@ -1,0 +1,19 @@
+/* 星云由工具集的共享脚本绘制。浅色下反相，避免白色星点被底色淹没。 */
+html.dark { background: #0f0f1a; }
+html:not(.dark) #nebula-bg { filter: invert(1) sepia(.25) hue-rotate(190deg); opacity: .24; }
+.fp-topbar {
+  background-color: color-mix(in srgb, var(--background) 94%, transparent);
+  backdrop-filter: blur(12px);
+}
+.fp-card:not([data-warning], .fp-custom-result-list), .fp-cli-panel {
+  background-color: color-mix(in srgb, var(--card) 96%, transparent);
+  box-shadow: 0 3px 12px rgb(0 0 0 / .06);
+}
+.fp-nav .tools-link { gap: .25rem; white-space: nowrap; }
+@media (max-width: 767px) {
+  .fp-nav { gap: .875rem; }
+}
+@media (min-width: 640px) and (max-width: 767px), (max-width: 479px) {
+  .fp-nav .tools-link { min-width: 2rem; justify-content: center; font-size: 1.125rem; }
+  .tools-link span { display: none; }
+}

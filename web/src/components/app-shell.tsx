@@ -23,6 +23,9 @@ import { loadDetector } from '@/lib/detector'
 import type { Bank } from '@lmfpd/shared/types'
 
 const { commit, time: buildTime } = __BUILD__
+const toolsLabel: Record<Locale, string> = {
+  zh: '返回工具集', 'zh-Hant': '返回工具集', en: 'Tools', ja: 'ツール集', fr: 'Outils', ru: 'Инструменты',
+}
 
 function ThemeToggle() {
   const { t } = useI18n()
@@ -181,6 +184,9 @@ export function AppShell({ detect }: { detect: ReactNode }) {
             ))}
             {/* The docs are a separate app served next to the detector, so this is a plain page link. */}
             <a href={docsHref(locale)}>{t('app.docs')}</a>
+            <a className="tools-link" href="../index.html" aria-label={toolsLabel[locale]} title={toolsLabel[locale]}>
+              ←<span>{toolsLabel[locale]}</span>
+            </a>
             {indicator && <motion.span aria-hidden="true" className="fp-nav-indicator" initial={false} animate={indicator} transition={reduced ? { duration: 0 } : smooth} />}
           </nav>
           <div className="fp-topbar-actions flex items-center gap-1 justify-self-end">
@@ -211,7 +217,7 @@ export function AppShell({ detect }: { detect: ReactNode }) {
           <a href={docsHref(locale, 'disclaimer')} className="underline underline-offset-2 hover:text-foreground">{t('app.disclaimer')}</a>
         </p>
         <p className="fp-mono mt-1">
-          BUILD{commit && <> <a href={`${REPOSITORY_URL}/commit/${commit}`} target="_blank" rel="noopener noreferrer" className="hover:text-foreground">{commit}</a></>}
+          BUILD{commit && <> <a href={`https://github.com/ZYist/dubias/commit/${commit}`} target="_blank" rel="noopener noreferrer" className="hover:text-foreground">{commit}</a></>}
           {' ('}
           {/* sv-SE formats as YYYY-MM-DD HH:mm in the visitor's time zone. */}
           <time dateTime={buildTime}>{new Date(buildTime).toLocaleString('sv-SE', { dateStyle: 'short', timeStyle: 'short' })}</time>
